@@ -9,11 +9,25 @@ puis rentrent remplir leur réservoir.
 
 ![Simulation en cours](captures/simulation.png)
 
-## Lancer le programme
+## Installation
 
-Il faut Python 3 et Tkinter, fourni avec Python sous Windows. Aucune autre
-installation n'est nécessaire. L'interface a été testée avec Python 3.12, le mode
-console et les tests avec Python 3.11 à 3.13.
+1. Installer Python 3 (version 3.11 ou plus récente conseillée).
+2. Récupérer le projet : décompresser le zip, ou cloner le dépôt GitHub.
+3. Dans le dossier du projet, installer les packages :
+
+```bash
+pip install -r requirements.txt
+```
+
+| Package | Rôle | Obligatoire |
+|---|---|---|
+| Tkinter | Interface graphique | Oui, mais déjà fourni avec Python sous Windows |
+| Pillow | Ouvrir des cartes PNG ou JPEG | Non, les cartes PGM sont lues sans lui |
+
+Si Tkinter manque : `sudo apt install python3-tk` sous Ubuntu,
+`brew install python-tk` sous macOS avec Homebrew.
+
+## Lancer le programme
 
 ```bash
 python main.py
@@ -27,11 +41,6 @@ Un exemple avec 3 robots et 5 feux est déjà chargé : cliquez sur **Lancer**.
 | `python main.py --console` | Scénario 2 robots / 2 feux du diagramme de séquence, dans le terminal |
 | `python main.py --algo dijkstra` | Dijkstra à la place de A* |
 | `python -m unittest` | Lance les tests |
-
-- Si Tkinter manque : `sudo apt install python3-tk` sous Ubuntu,
-  `brew install python-tk` sous macOS avec Homebrew.
-- Les cartes au format PGM sont lues directement. Pour ouvrir une image PNG ou
-  JPEG : `pip install pillow`.
 
 ## Utiliser l'interface
 
@@ -60,7 +69,34 @@ extinction, vert sur le retour. La jauge bleue indique l'eau restante.
 | UC08 Choisir la stratégie | Fait | « Plus proche » ou « Multi-robots » |
 | UC09 Définir le profil d'un robot | Fait | Nom, type, vitesse, réservoir, débit, icône |
 
-Limites connues :
+## État des lieux : ce qui a été testé et fonctionne
+
+**Tests automatiques** (`python -m unittest`) : 36 tests, exécutés avec
+Python 3.11, 3.12 et 3.13.
+
+| Élément testé | Résultat |
+|---|---|
+| Lecture des cartes PGM et PNG, réduction des grandes images, fichier invalide refusé | Fonctionne |
+| Plus court chemin : contournement d'obstacles, A* aussi bon que Dijkstra | Fonctionne |
+| Machine à états du robot : cycle complet, refus si occupé, réservoir vide, mission reçue pendant le retour | Fonctionne |
+| Stratégies « Plus proche » et « Multi-robots » | Fonctionne |
+| Scénario 2 robots / 2 feux du diagramme de séquence | Fonctionne |
+| Pause, reprise, arrêt, réinitialisation, vitesse | Fonctionne |
+| Ajout et suppression de robots et de feux | Fonctionne |
+
+**Interface graphique**, essayée sous Linux avec Python 3.12 :
+
+| Élément testé | Résultat |
+|---|---|
+| Ouverture de cartes PGM, PNG et JPEG | Fonctionne |
+| Ajout de robots et de feux par clic, suppression | Fonctionne |
+| Création d'un profil, saisies invalides refusées | Fonctionne |
+| Lancer, pause, réinitialiser, vitesse et stratégie changées en cours de route | Fonctionne |
+| Affichage des déplacements, des feux, du journal et du bilan final | Fonctionne |
+
+**Non testé** : l'interface sous Windows et sous macOS.
+
+## Limites connues
 
 - plusieurs robots peuvent se trouver sur la même case ;
 - un robot peut traverser la case d'un feu qui n'est pas le sien ;

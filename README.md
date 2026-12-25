@@ -1,6 +1,6 @@
 # Simulateur de robots pompiers
 
-Mini-projet UML, ENSEEIHT. Auteure : Amira MERZOUGUI.
+Mini-projet UML, ENSEEIHT. Auteurs : Amira MERZOUGUI - Souheib KHELIL
 
 Ce prototype Python simule une équipe de robots pompiers sur une carte. À chaque
 tick d'horloge, un manager propose les incendies aux robots, compare leurs

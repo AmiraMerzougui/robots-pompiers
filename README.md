@@ -150,3 +150,14 @@ Patrons de conception utilisés :
   retour des robots, comme dans le diagramme de séquence.
 - Les déplacements se font dans quatre directions. Une image de plus de 60
   pixels de côté est réduite : une case représente alors plusieurs pixels.
+
+## Utilisation de l'intelligence artificielle
+
+L'outil d'intelligence artificielle Claude (Anthropic) a été utilisé comme assistance au cours du projet, notamment pour :
+
+- **Développement Python** : obtenir de l'aide sur certains aspects de l'implémentation et améliorer la lisibilité et la structuration du code.
+- **Vérification et amélioration** : relire le code, identifier d'éventuelles erreurs et proposer des améliorations.
+- **Modélisation UML** : vérifier la cohérence des diagrammes et apporter quelques corrections.
+- **Documentation** : améliorer la présentation du README et clarifier les explications.
+
+Les propositions générées par l'IA ont été examinées et adaptées en fonction du travail réalisé et des choix de conception du projet.
